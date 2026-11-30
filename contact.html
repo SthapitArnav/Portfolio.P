@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Arnav Sthapit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">Arnav Sthapit</a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <h1>Contact me</h1>
+    <p>Send a message and I will reply as soon as I can.</p>
+    <div class="contact">
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Your details</legend>
+          <label for="name">Name<input type="text" id="name" name="name" placeholder="Full name" required minlength="2"></label>
+          <label for="email">Email<input type="email" id="email" name="email" placeholder="you@example.com" required></label>
+          <label for="phone">Phone<input type="tel" id="phone" name="phone" placeholder="9800000000" pattern="[0-9]{10}" title="Enter a 10-digit phone number"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Your message</legend>
+          <label for="subject">Subject
+            <select id="subject" name="subject" required>
+              <option value="">Choose a subject</option>
+              <option>Hire me</option>
+              <option>Project question</option>
+              <option>Say hello</option>
+            </select>
+          </label>
+          <div>
+            <p >Preferred contact method</p>
+            <label class="choice" for="m-email"><input type="radio" id="m-email" name="method" value="email" checked> Email</label>
+            <label class="choice" for="m-phone"><input type="radio" id="m-phone" name="method" value="phone"> Phone</label>
+          </div>
+          <label for="message">Message<textarea id="message" name="message" rows="5" placeholder="How can I help?" required minlength="10"></textarea></label>
+          <label class="choice" for="subscribe"><input type="checkbox" id="subscribe" name="subscribe"> Subscribe to updates</label>
+        </fieldset>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+      <iframe title="Map of Kathmandu" loading="lazy" src="https://www.google.com/maps?q=Kathmandu&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <p>&copy; 2026 Your Name. All rights reserved.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,528 @@
+/* ==========================================================
+   Personal Portfolio – stylesheet
+   Structure: 1 Tokens · 2 Base · 3 Header & nav · 4 Buttons
+              5 Home · 6 About · 7 Projects · 8 Contact
+              9 Footer · 10 Responsive · 11 Motion
+   ========================================================== */
+
+/* 1. Tokens */
+:root {
+  --bg: #f6f8f7;
+  --card: #ffffff;
+  --text: #14201c;
+  --muted: #52605a;
+  --primary: #1f6f5c;
+  --accent: #f2b134;
+  --line: #dbe3df;
+  --on: #ffffff;
+
+  --font: "Manrope", system-ui, sans-serif;
+  --radius: 1rem;
+  --max: 68rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1815;
+    --card: #15231f;
+    --text: #e8f0ec;
+    --muted: #9bb0a7;
+    --primary: #4fc3a1;
+    --line: #243630;
+    --on: #0e1815;
+  }
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+img { max-width: 100%; display: block; }
+a { color: var(--primary); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section { padding: 4rem 0; }
+
+/* 3. Header & nav (sticky, Flexbox) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+/* CSS-only mobile menu: hidden checkbox + label */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.burger {
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 0 0.5rem;
+  cursor: pointer;
+}
+
+.menu-toggle:focus-visible + .burger { outline: 3px solid var(--accent); }
+
+nav {
+  display: none;
+  width: 100%;
+}
+
+.menu-toggle:checked ~ nav { display: block; }
+
+nav ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.2s;
+}
+
+nav a:hover { background: var(--line); }
+
+nav a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--on);
+}
+
+/* 4. Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--accent);
+  color: #14201c;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.25);
+}
+
+/* 5. Home */
+.hero {
+  height: 100vh;
+  min-height: 30rem;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d1f1a 0%, #1f6f5c 100%);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 34rem;
+  opacity: 0.9;
+  margin: 0 0 1.75rem;
+}
+
+.hero h1,
+.hero p,
+.hero .btn { animation: slideUp 0.7s ease-out both; }
+
+.hero p { animation-delay: 0.15s; }
+.hero .btn { animation-delay: 0.3s; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.card {
+  flex: 1 1 15rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* 6. About */
+.about {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about img {
+  width: 14rem;
+  height: 14rem;
+  margin: 0 auto;
+  border: 0.4rem solid var(--accent);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.skills {
+  display: grid;
+  gap: 1rem;
+}
+
+.skills label {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+progress {
+  width: 100%;
+  height: 0.8rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--line);
+  accent-color: var(--primary);
+}
+
+progress::-webkit-progress-bar   { background: var(--line); }
+progress::-webkit-progress-value { background: var(--primary); }
+progress::-moz-progress-bar      { background: var(--primary); }
+
+/* Timeline: ordered list + ::before for line and dots */
+.timeline {
+  list-style: none;
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.75rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.45rem;
+  top: 0.3rem;
+  bottom: 0.3rem;
+  width: 3px;
+  background: var(--line);
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.75rem;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.timeline span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Academic record table */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+}
+
+caption {
+  padding: 0.5rem 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+th, td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+thead th {
+  background: var(--primary);
+  color: var(--on);
+}
+
+tbody tr:nth-child(even) { background: var(--bg); }
+
+/* 7. Projects (CSS Grid) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.project {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.18);
+}
+
+.project .body { padding: 1.1rem 1.25rem 1.4rem; }
+
+.project p {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.thumb { position: relative; }
+
+.thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(13, 31, 26, 0.82);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project:hover .overlay,
+.project:focus-within .overlay { opacity: 1; }
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+}
+
+.tags li {
+  padding: 0.1rem 0.7rem;
+  border-radius: 2rem;
+  background: var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* 8. Contact */
+.contact {
+  display: grid;
+  gap: 2rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+fieldset {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 1rem;
+  font-weight: 500;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+/* Focus, valid and invalid states */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 111, 92, 0.25);
+}
+
+input:not(:placeholder-shown):valid,
+textarea:not(:placeholder-shown):valid { border-color: #2e9e5b; }
+
+input:not(:placeholder-shown):invalid,
+textarea:not(:placeholder-shown):invalid { border-color: #d33f3f; }
+
+iframe {
+  width: 100%;
+  height: 22rem;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+/* 9. Footer */
+.site-footer {
+  padding: 2rem 0;
+  text-align: center;
+  color: #cfe0d9;
+  background: #0d1f1a;
+}
+
+.site-footer ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.site-footer a { color: #ffffff; }
+.site-footer p { margin: 0.3rem 0; }
+
+/* 10. Responsive */
+@media (min-width: 48rem) {
+  .burger { display: none; }
+
+  nav {
+    display: block;
+    width: auto;
+  }
+
+  nav ul {
+    flex-direction: row;
+    margin: 0;
+  }
+
+  .about   { grid-template-columns: 16rem 1fr; }
+  .contact { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 64rem) {
+  .featured { grid-column: span 2; }
+  .featured .thumb img { aspect-ratio: 16 / 9; }
+}
+
+/* 11. Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
